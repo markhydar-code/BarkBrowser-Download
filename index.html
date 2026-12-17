@@ -156,13 +156,13 @@ code{font-size:14px;background:var(--card);padding:1px 5px;border-radius:5px}
 <header class="band hero">
   <nav>
     <a class="logo" href="#top"><img src="assets/icon.png" alt="">BarkBrowse</a>
-    <div class="links"><a href="#features">Features</a><a href="#privacy-check">Privacy score</a><a href="#quit">On quit</a><a href="#controls">Controls</a><a href="#install">Install</a><a href="#faq">FAQ</a><a class="btn primary small" href="https://github.com/markhydar-code/BarkBrowse-Download/releases/latest/download/BarkBrowse.dmg">Download</a></div>
+    <div class="links"><a href="#features">Features</a><a href="#privacy-check">Privacy score</a><a href="#quit">On quit</a><a href="#controls">Controls</a><a href="#install">Install</a><a href="#faq">FAQ</a><a class="btn primary small" data-dl href="https://github.com/markhydar-code/BarkBrowse-Download/releases/latest/download/BarkBrowse.dmg">Download</a></div>
   </nav>
   <div class="herogrid" id="top">
     <div>
       <h1>Browse anything. Leave no trace when you quit.</h1>
       <p class="lead">BarkBrowse is a private browser for Mac. Cookies, history, cache and downloads live in memory while you browse and are gone the moment you close it. Ads and trackers are blocked from the first page, with nothing to install or configure.</p>
-      <div class="cta"><a class="btn primary" href="https://github.com/markhydar-code/BarkBrowse-Download/releases/latest/download/BarkBrowse.dmg"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.2 5.8c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg>Download for Mac</a><a class="btn ghost" href="#quit">What gets erased</a></div>
+      <div class="cta"><a class="btn primary" data-dl href="https://github.com/markhydar-code/BarkBrowse-Download/releases/latest/download/BarkBrowse.dmg"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.2 5.8c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg>Download for Mac</a><a class="btn ghost" href="#quit">What gets erased</a></div>
       <p class="meta" id="release-meta">Free · macOS 14 or later · Apple silicon and Intel</p><p class="meta" id="site-stats" hidden></p><div class="badges"><span>Notarized by Apple</span><span>No account</span><span>No analytics</span><span>Nothing saved to disk</span><span>Privacy Check score 100</span></div>
     </div>
     <div>
@@ -286,7 +286,7 @@ code{font-size:14px;background:var(--card);padding:1px 5px;border-radius:5px}
   <div class="wrap">
     <img src="assets/icon.png" alt="BarkBrowse icon: a hound on a shield">
     <h2>Ready to browse without a trace?</h2>
-    <p>Free, for Macs running macOS 14 or later. An iPhone version comes later.</p><div class="cta"><a class="btn primary" href="https://github.com/markhydar-code/BarkBrowse-Download/releases/latest/download/BarkBrowse.dmg">Download for Mac</a></div><p class="status"><a href="https://github.com/markhydar-code/BarkBrowse-Download/releases">Release notes and previous versions</a></p>
+    <p>Free, for Macs running macOS 14 or later. An iPhone version comes later.</p><div class="cta"><a class="btn primary" data-dl href="https://github.com/markhydar-code/BarkBrowse-Download/releases/latest/download/BarkBrowse.dmg">Download for Mac</a></div><p class="status"><a href="https://github.com/markhydar-code/BarkBrowse-Download/releases">Release notes and previous versions</a></p>
   </div>
 </section>
 
@@ -334,6 +334,9 @@ document.getElementById('grid').innerHTML='<div class="sh"><strong>Merged result
  '<div class="blocked"><span><strong>148</strong> ads and trackers blocked</span><span>Nothing saved to disk</span></div>';
 
 
+document.querySelectorAll('[data-dl]').forEach(a=>{a.dataset.label=a.lastChild.textContent});
+const soon=()=>document.querySelectorAll('[data-dl]').forEach(a=>{a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.style.opacity='.75';a.style.cursor='default';a.lastChild.textContent=a.closest('nav')?'Coming soon':'Download for Mac · coming soon'});
+fetch('https://api.github.com/repos/markhydar-code/BarkBrowse-Download/releases/latest').then(r=>{if(r.status===404)soon()}).catch(()=>{});
 const scores=[['Strict',100,'Every protection on. A few sites may need a switch turned off.',1],['Balanced',97,'Strong protection that keeps nearly every site working.',0],['Compatible',88,'Fewer protections, for sites that break.',0]];
 document.getElementById('scores').innerHTML=scores.map(([n,v,d,t])=>`<div class="score${t?' top':''}"><b>${n}</b><i><u style="width:${v??0}%"></u></i><em>${v??'–'}</em><span>${d}</span></div>`).join('');
 const tests=[['Wipe on exit','cookies, storage, cache, ETag and favicon supercookies'],['Cookies','spoofed cookie prefixes and third-party cookies'],['Leaks','WebRTC, IPv6 and DNS leaks, history sniffing'],['Tracking','tracker requests and TLS fingerprint'],['Fingerprinting','canvas, audio, fonts, WebGPU and voices'],['Forms and payments','autofill and saved card data']];
