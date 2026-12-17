@@ -160,7 +160,9 @@ code{font-size:14px;background:var(--card);padding:1px 5px;border-radius:5px}
 .track::-webkit-scrollbar{display:none}
 .track:focus-visible{outline:3px solid var(--tan);outline-offset:3px}
 .slide{flex:0 0 100%;scroll-snap-align:start;padding:2px}
-.slide .win{height:100%}
+.slide{align-self:center}
+.shot{display:block;width:100%;height:auto;background:#f7f2e7}
+.cap{margin:0;padding:8px 12px;background:#efe6d3;color:#5c5548;font-size:12px}
 .ctl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
 .nav{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff1c;color:var(--cream);font:700 24px/1 Inter,sans-serif;cursor:pointer}
 .nav:hover{background:#ffffff30}.nav:focus-visible,.pips button:focus-visible{outline:3px solid var(--tan);outline-offset:2px}
@@ -209,21 +211,20 @@ code{font-size:14px;background:var(--card);padding:1px 5px;border-radius:5px}
     <div>
       <div class="shots" id="shots" aria-roledescription="carousel" aria-label="BarkBrowse screens">
         <div class="track" id="track" tabindex="0">
-          <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 3: Privacy Check results in Strict mode">
-            <div class="win">
-              <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="tab"><img src="assets/favicon.png" alt="">Privacy Check</div><div class="tab off">Settings</div></div>
-              <div class="tool"><span class="chip"><b></b>Strict</span><div class="url">🔒&nbsp;Privacy Check · run from Settings → Privacy</div></div>
-              <div class="pcres"><div class="pctop"><div class="ring" style="--v:100"><div>100<small>of 100</small></div></div><div><strong>Strict mode</strong><span>33 tests passed · 0 failed · 1 couldn't run</span><span class="fp">Every test that ran passed</span></div></div><div class="cats" id="cats"></div></div>
-            </div>
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 4: Privacy Check in BarkBrowse, Strict mode, score 100">
+            <div class="win"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="tab"><img src="assets/favicon.png" alt="">Privacy Check · Strict</div></div><a href="assets/shots/privacy-strict.jpg"><img class="shot" src="assets/shots/privacy-strict-crop.jpg" width="1020" height="380" alt="Screenshot: Privacy Check run in BarkBrowse with the Strict preset. Score 100: 33 passed, 0 warnings, 0 failed."></a><p class="cap">Real screenshot · BarkBrowse, Strict preset · December 2026</p></div>
           </div>
-          <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 3: the video picker, one search merged from four sites">
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4: Settings, Privacy: every protection with its test result">
+            <div class="win"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="tab"><img src="assets/favicon.png" alt="">Settings · Privacy</div></div><a href="assets/shots/privacy-results.jpg"><img class="shot" src="assets/shots/privacy-results-crop.jpg" width="715" height="620" alt="Screenshot: BarkBrowse Settings, Privacy page. Score 100, Strict preset selected, and a PASS badge beside each protection switch."></a><p class="cap">Real screenshot · each switch shows its Privacy Check result</p></div>
+          </div>
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4: the video picker, one search merged from four sites">
             <div class="win">
               <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="tab"><img src="assets/favicon.png" alt="">Video picker</div><div class="tab off">New Tab</div></div>
               <div class="tool"><span class="chip"><b></b>Session · wipes on quit</span><div class="url">🔒&nbsp;mountains</div><span class="chip vpn"><b></b>VPN</span></div>
               <div class="page" id="grid"></div>
             </div>
           </div>
-          <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 3: BarkBrowse compared with other browsers' private modes">
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4: BarkBrowse compared with other browsers' private modes">
             <div class="win">
               <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="tab"><img src="assets/favicon.png" alt="">How it compares</div></div>
               <div class="cmp"><div class="cmpscroll"><table id="cmp"></table></div><p class="cmpnote" id="cmpnote"></p></div>
@@ -419,8 +420,6 @@ document.getElementById('grid').innerHTML='<div class="sh"><strong>One search, 4
  vids.map(([t,s],i)=>`<div class="vid"><div class="th"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${scenes[i]}</svg><em>${s.split('· ')[1]}</em></div><p>${t}<small>${s.split(' ·')[0]}</small></p></div>`).join('')+
  '<div class="blocked"><span><strong>148</strong> ads and trackers blocked</span><span>Nothing saved to disk</span></div>';
 
-const cats=[['Cookie spoofing','9/9','Look-alike __Host- and __Secure- cookies, third-party cookies'],['History leaks','3/3','Visited-link sniffing, referrer, opener'],['Trackers and leaks','9/9','Tracker blocking, GPC, WebRTC IP, battery, timers'],['Fingerprinting','8/8','Canvas, audio, fonts, graphics card, WebGPU'],['Network and VPN','3/3','IPv6, WebRTC IP match, DNS leak. The TLS test couldn\'t run'],['Forms and payments','1/1','Form submissions encrypted']];
-document.getElementById('cats').innerHTML=cats.map(([t,n,d])=>`<div><b>${t}<em>✓ ${n}</em></b><small>${d}</small></div>`).join('');
 
 const Y='<i class="y" title="Yes">✓</i>',N='<i class="n" title="No">–</i>',P='<i class="p" title="Partly">◐</i>';
 const cols=['BarkBrowse','Safari Private','Chrome Incognito','Firefox Private','Brave Private','Tor Browser'];
