@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BarkBrowse for Mac — the private browser that forgets everything when you quit</title>
-<meta name="description" content="Free private web browser for Mac. Cookies, history, cache and downloads are erased when you quit. Built-in ad and tracker blocking, App Lock, a panic key and a browser-only VPN.">
+<meta name="description" content="Free private web browser for Mac. Cookies, history, cache and downloads are erased when you quit. Search many video sites at once in one merged page. Built-in ad and tracker blocking, App Lock, a panic key and a browser-only VPN.">
 <link rel="canonical" href="https://markhydar-code.github.io/BarkBrowse-Download/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BarkBrowse">
@@ -146,6 +146,15 @@ code{font-size:14px;background:var(--card);padding:1px 5px;border-radius:5px}
 .tests li{padding-left:28px;position:relative;color:var(--soft)}.tests li b{color:var(--ink)}
 .tests li::before{content:"";position:absolute;left:0;top:.35em;width:16px;height:16px;border-radius:50%;background:var(--tan)}
 #prot li::before{background:var(--green)}
+.sites{background:radial-gradient(120% 90% at 20% 0,#2a5e4a 0,var(--green) 45%,var(--deep) 100%);color:var(--cream)}.sites h2{font-size:clamp(36px,5vw,60px)}.sites .intro{color:#e6dcc6}.sites .feat{background:#ffffff10;border-color:#ffffff22}.sites .feat p{color:#d7ccb5}.sites .feat svg{--green:#cfe3d6}.sites .srcs div{background:#ffffff10;border-color:#ffffff26}.sites .srcs div small{color:#c9c1ae}.one{background:var(--tan)!important;color:#1b1208!important}.one span{color:#3a2a14!important}
+.flow{display:grid;grid-template-columns:minmax(0,3fr) auto minmax(0,2fr);gap:18px;align-items:center;margin-top:36px}
+.srcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:10px}
+.srcs div{padding:14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-weight:600}
+.srcs div small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.arrow{font:800 36px Archivo,sans-serif;color:var(--tan)}
+.one{padding:22px;border-radius:16px;background:var(--green);color:var(--cream)}.one strong{display:block;font:800 22px Archivo,sans-serif}.one span{display:block;margin-top:6px;color:#d7ccb5}
+.sites .keeps{color:#d7ccb5}.sites .keeps b{color:var(--cream)}
+@media(max-width:860px){.flow{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg);justify-self:center}}
 @media(max-width:860px){.herogrid,.two{grid-template-columns:minmax(0,1fr)}.page{grid-template-columns:repeat(2,minmax(0,1fr))}.page .vid:nth-of-type(n+5){display:none}}
 @media(max-width:520px){nav .links{display:none}.tab.off{display:none}.chip.vpn{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -156,17 +165,17 @@ code{font-size:14px;background:var(--card);padding:1px 5px;border-radius:5px}
 <header class="band hero">
   <nav>
     <a class="logo" href="#top"><img src="assets/icon.png" alt="">BarkBrowse</a>
-    <div class="links"><a href="#features">Features</a><a href="#privacy-check">Privacy score</a><a href="#quit">On quit</a><a href="#controls">Controls</a><a href="#install">Install</a><a href="#faq">FAQ</a><a class="btn primary small" data-dl href="https://github.com/markhydar-code/BarkBrowse-Download/releases/latest/download/BarkBrowse.dmg">Download</a></div>
+    <div class="links"><a href="#features">Privacy &amp; security</a><a href="#privacy-check">Privacy score</a><a href="#controls">Controls</a><a href="#sites">Every site, one page</a><a href="#install">Install</a><a href="#faq">FAQ</a><a class="btn primary small" data-dl href="https://github.com/markhydar-code/BarkBrowse-Download/releases/latest/download/BarkBrowse.dmg">Download</a></div>
   </nav>
   <div class="herogrid" id="top">
     <div>
-      <h1>Browse anything. Leave no trace when you quit.</h1>
-      <p class="lead">BarkBrowse is a private browser for Mac. Cookies, history, cache and downloads live in memory while you browse and are gone the moment you close it. Ads and trackers are blocked from the first page, with nothing to install or configure.</p>
-      <div class="cta"><a class="btn primary" data-dl href="https://github.com/markhydar-code/BarkBrowse-Download/releases/latest/download/BarkBrowse.dmg"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.2 5.8c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg>Download for Mac</a><a class="btn ghost" href="#quit">What gets erased</a></div>
+      <h1>Private and secure by design. Nothing left behind.</h1>
+      <p class="lead">BarkBrowse is a private browser for Mac. Everything you do is erased the moment you quit. Trackers and fingerprinting are blocked from the first page, and it scores 100 on Privacy Check. Then it pulls your video sites into one page: one search, every site, one grid.</p>
+      <div class="cta"><a class="btn primary" data-dl href="https://github.com/markhydar-code/BarkBrowse-Download/releases/latest/download/BarkBrowse.dmg"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.2 5.8c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg>Download for Mac</a><a class="btn ghost" href="#features">How it protects you</a></div>
       <p class="meta" id="release-meta">Free · macOS 14 or later · Apple silicon and Intel</p><p class="meta" id="site-stats" hidden></p><div class="badges"><span>Notarized by Apple</span><span>No account</span><span>No analytics</span><span>Nothing saved to disk</span><span>Privacy Check score 100</span></div>
     </div>
     <div>
-      <div class="win" role="img" aria-label="BarkBrowse window showing a session chip, ad blocking count and a merged video grid">
+      <div class="win" role="img" aria-label="BarkBrowse window: a private session chip, the VPN light, and one search merged from several video sites into one grid">
         <div class="bar">
           <div class="dots"><i></i><i></i><i></i></div>
           <div class="tab"><img src="assets/favicon.png" alt="">Video picker</div>
@@ -186,9 +195,9 @@ code{font-size:14px;background:var(--card);padding:1px 5px;border-radius:5px}
 
 <section class="band" id="features">
   <div class="wrap">
-    <p class="kicker">Everything built in</p>
-    <h2>One app that just works</h2>
-    <p class="intro">No extensions, no profiles, no separate VPN app to remember. The privacy is on by default and the Settings tab lets you tune it.</p>
+    <p class="kicker">Privacy and security first</p>
+    <h2>Every protection on from the first page</h2>
+    <p class="intro">No extensions, no profiles, no separate VPN app to remember. BarkBrowse is built around one idea: what you do in it stays private while you browse, and is gone when you stop. Settings → Privacy shows every protection with its own switch.</p>
     <div class="feats" id="feats"></div>
   </div>
 </section>
@@ -240,6 +249,17 @@ code{font-size:14px;background:var(--card);padding:1px 5px;border-radius:5px}
 </section>
 
 
+<section class="band sites" id="sites">
+  <div class="wrap">
+    <p class="kicker">The video picker</p>
+    <h2>All your video sites. One page.</h2>
+    <p class="intro">Stop opening a tab for every site. A video picker pulls several video and streaming sites into one page: type one search and BarkBrowse sends it to every site at once, then mixes the results into a single grid. Each site is read privately, with the same blocking, VPN and wipe-on-quit as your tabs.</p>
+    <div class="flow" aria-hidden="true"><div class="srcs" id="srcs"></div><div class="arrow">→</div><div class="one"><strong>One grid</strong><span>Mixed results, newest first, each card marked with its site</span></div></div>
+    <div class="feats" id="pick"></div>
+    <p class="keeps">Starts with two family-friendly sites built in. Add any other video or streaming site with <b>Add Custom Site</b>, or import a list of sites, then click <b>Test</b> to see how many videos it finds.</p>
+  </div>
+</section>
+
 <section class="band" id="install" style="background:var(--card)">
   <div class="wrap">
     <p class="kicker">Install</p>
@@ -285,7 +305,7 @@ code{font-size:14px;background:var(--card);padding:1px 5px;border-radius:5px}
 <section class="band get" id="get">
   <div class="wrap">
     <img src="assets/icon.png" alt="BarkBrowse icon: a hound on a shield">
-    <h2>Ready to browse without a trace?</h2>
+    <h2>Private browsing, every site on one page.</h2>
     <p>Free, for Macs running macOS 14 or later. An iPhone version comes later.</p><div class="cta"><a class="btn primary" data-dl href="https://github.com/markhydar-code/BarkBrowse-Download/releases/latest/download/BarkBrowse.dmg">Download for Mac</a></div><p class="status"><a href="https://github.com/markhydar-code/BarkBrowse-Download/releases">Release notes and previous versions</a></p>
   </div>
 </section>
@@ -304,19 +324,33 @@ const ic={
  lock:'<rect x="7" y="17" width="26" height="19" rx="4" fill="var(--green)"/><path d="M13 17v-5a7 7 0 0 1 14 0v5" stroke="var(--tan)" stroke-width="4" fill="none"/>',
  shield:'<path d="M20 3 35 9v10c0 9-6 15-15 18C11 34 5 28 5 19V9z" fill="var(--green)"/><path d="M13 20l5 5 9-10" stroke="var(--tan)" stroke-width="4" fill="none" stroke-linecap="round"/>',
  search:'<circle cx="17" cy="17" r="11" fill="none" stroke="var(--green)" stroke-width="5"/><path d="M25 25l10 10" stroke="var(--tan)" stroke-width="6" stroke-linecap="round"/>',
+ panic:'<circle cx="20" cy="20" r="16" fill="var(--tan)"/><path d="M20 10v12" stroke="var(--green)" stroke-width="5" stroke-linecap="round"/><circle cx="20" cy="29" r="3" fill="var(--green)"/>',
+ vpn:'<circle cx="20" cy="20" r="16" fill="var(--green)"/><path d="M4 20h32M20 4c6 5 6 27 0 32M20 4c-6 5-6 27 0 32" stroke="var(--tan)" stroke-width="3" fill="none"/>',
+ skip:'<rect x="3" y="7" width="34" height="24" rx="5" fill="var(--green)"/><path d="M12 13v12l9-6zM21 13v12l9-6z" fill="var(--tan)"/>',
+ star:'<path d="m20 4 5 10 11 1.6-8 7.8 2 11L20 29l-10 5.4 2-11-8-7.8L15 14z" fill="var(--tan)"/><circle cx="20" cy="20" r="5" fill="var(--green)"/>',
  tabs:'<path d="M4 12h12l3 4h17v18H4z" fill="var(--green)"/><path d="M20 8h10l3 4H20z" fill="var(--tan)"/>'
 };
 const feats=[
- ['wipe','Wipes everything on quit','Cookies, history, cache, site storage and downloads are kept in memory and erased when you quit, or when you close the last window with the red button.'],
- ['block','Ad and tracker blocking','EasyList and EasyPrivacy rules run inside WebKit, plus quiet stubs so pages that check for blockers keep working.'],
- ['grid','Video picker','Search several video sites at once and see one merged grid, their home feeds blended, or the sites side by side.'],
- ['play','A better player','Pre-roll video ads are blocked or skipped for you. 10-second skip, quality choice, pop-out video and Multiview for up to 16 at once.'],
- ['search','Saved searches','Save any search from the box, pick it again from the drop-down, most used first. A line under the box shows the full query and what each site is sent.'],
- ['shield','Privacy controls','Strict, Balanced and Compatible presets, with one switch per protection and a built-in Privacy Check to prove it.'],
- ['lock','App Lock and decoy','Lock with Touch ID. While locked, the window shows an ordinary news page instead of what you were viewing.'],
- ['tabs','Tabs and favorites','A familiar tab strip with a small TV on tabs playing video, a favorites bar and a New Tab page with a centered search box.']
+ ['wipe','Wipes everything on quit','Cookies, history, cache, site storage and downloads are kept in memory and erased when you quit, or when you close the last window.'],
+ ['block','Ad and tracker blocking','EasyList and EasyPrivacy rules run inside WebKit, so trackers never load. Pages that check for ad blockers keep working.'],
+ ['shield','Fingerprint protection','Canvas, audio, fonts, voices and WebGPU give sites nothing stable to recognise you by. WebRTC is off, so your real IP address can\'t leak.'],
+ ['lock','App Lock with a decoy','Lock with Touch ID. While locked, the window shows an ordinary news page instead of what you were viewing.'],
+ ['panic','Panic key','Press Esc three times to close every tab and wipe the session at once.'],
+ ['vpn','A VPN for the browser only','Use your NordVPN account for BarkBrowse alone, with a kill switch so nothing loads outside the tunnel.']
 ];
 document.getElementById('feats').innerHTML=feats.map(([i,t,d])=>`<div class="feat"><svg viewBox="0 0 40 40" aria-hidden="true">${ic[i]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const srcs=[['Site A','search results'],['Site B','search results'],['Site C','home feed'],['Site D','home feed']];
+document.getElementById('srcs').innerHTML=srcs.map(([t,d])=>`<div>${t}<small>${d}</small></div>`).join('');
+const pick=[
+ ['search','One search, every site','Your search goes to every site in the picker. Results come back mixed into one grid with thumbnails, titles and lengths.'],
+ ['grid','Home feeds blended','Before you search, each site\'s front page is mixed into one feed. Or show the sites\' own pages side by side.'],
+ ['play','Multiview','Pick up to 16 results and watch them together. When one ends, the next best match takes its place.'],
+ ['skip','Video ads skipped','Players are told the ad already ran, so videos start at once. An ad that still plays is muted and skipped for you.'],
+ ['star','Saved searches','Save a search with length and quality filters and run it on every site from the address bar. Kept encrypted.'],
+ ['tabs','Back to your results','Open a video and the Results pill takes you back to the grid exactly as you left it. Watched videos are dimmed, in memory only.']
+];
+document.getElementById('pick').innerHTML=pick.map(([i,t,d])=>`<div class="feat"><svg viewBox="0 0 40 40" aria-hidden="true">${ic[i]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
 
 const wipe=[['Cookies','Every login and tracker cookie'],['History','Pages and searches you visited'],['Cache','Images, scripts and site data'],['Downloads','Files saved during the session'],['Block lists','The downloaded rule cache']];
 document.getElementById('wipe').innerHTML=wipe.map(([t,d])=>`<div><strong>${t}</strong><span>${d}</span><span class="gone">Erased</span></div>`).join('');
@@ -328,8 +362,8 @@ const vpn=[['Require VPN','A kill switch: pages will not load unless the VPN is 
 document.getElementById('vpn').innerHTML=vpn.map(([t,d])=>`<div class="mode"><strong>${t}</strong><p>${d}</p></div>`).join('');
 
 const sh=[['#2a5e4a','#86b39b'],['#a0592b','#e9c07a'],['#3a2210','#c98a4b'],['#1f4a3a','#d98a45'],['#5a3519','#ebd2ae'],['#0e241c','#4f8a72']];
-const vids=[['Mountain trail at dusk','Site A · 12:04'],['City walk, rainy night','Site B · 8:31'],['Lake timelapse','Site A · 3:47'],['Road trip highlights','Site B · 21:10'],['Forest cabin tour','Site A · 6:55'],['Harbor sunrise','Site B · 4:20']];
-document.getElementById('grid').innerHTML='<div class="sh"><strong>Merged results</strong><span>2 sites · sorted by newest</span></div>'+
+const vids=[['Mountain trail at dusk','Site A · 12:04'],['City walk, rainy night','Site B · 8:31'],['Lake timelapse','Site C · 3:47'],['Road trip highlights','Site D · 21:10'],['Forest cabin tour','Site A · 6:55'],['Harbor sunrise','Site C · 4:20']];
+document.getElementById('grid').innerHTML='<div class="sh"><strong>One search, 4 sites</strong><span>merged · newest first</span></div>'+
  vids.map(([t,s],i)=>`<div class="vid"><div class="th" style="background:linear-gradient(160deg,${sh[i][1]},${sh[i][0]})"><em>${s.split('· ')[1]}</em></div><p>${t}<small>${s.split(' ·')[0]}</small></p></div>`).join('')+
  '<div class="blocked"><span><strong>148</strong> ads and trackers blocked</span><span>Nothing saved to disk</span></div>';
 
