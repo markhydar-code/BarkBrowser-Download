@@ -155,6 +155,38 @@ code{font-size:14px;background:var(--card);padding:1px 5px;border-radius:5px}
 .one{padding:22px;border-radius:16px;background:var(--green);color:var(--cream)}.one strong{display:block;font:800 22px Archivo,sans-serif}.one span{display:block;margin-top:6px;color:#d7ccb5}
 .sites .keeps{color:#d7ccb5}.sites .keeps b{color:var(--cream)}
 @media(max-width:860px){.flow{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg);justify-self:center}}
+.shots{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:14px}
+.track::-webkit-scrollbar{display:none}
+.track:focus-visible{outline:3px solid var(--tan);outline-offset:3px}
+.slide{flex:0 0 100%;scroll-snap-align:start;padding:2px}
+.slide .win{height:100%}
+.ctl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
+.nav{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff1c;color:var(--cream);font:700 24px/1 Inter,sans-serif;cursor:pointer}
+.nav:hover{background:#ffffff30}.nav:focus-visible,.pips button:focus-visible{outline:3px solid var(--tan);outline-offset:2px}
+.pips{display:flex;gap:4px}.pips button{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.pips button::after{content:"";width:10px;height:10px;border-radius:50%;background:#ffffff55}
+.pips button[aria-current=true]::after{background:var(--tan);width:26px;border-radius:5px}
+.th svg{display:block;width:100%;height:100%}
+.pcres{padding:16px;background:#f7f2e7}
+.pctop{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.pctop strong{display:block;font:800 20px Archivo,sans-serif}.pctop span{display:block;color:#5c5548}.pctop .fp{color:#1F4A3A;font-weight:600;margin-top:2px}
+.pcres .ring{border-radius:50%;display:grid;place-items:center;flex:none;width:96px;height:96px;background:conic-gradient(#D98A45 calc(var(--v)*1%),#e0d3b8 0)}
+.pcres .ring div{border-radius:50%;display:grid;place-items:center;align-content:center;text-align:center;font-family:Archivo,sans-serif;font-weight:800;line-height:1;width:76px;height:76px;background:#f7f2e7;font-size:28px;color:#1b1a14}.pcres .ring small{display:block;margin-top:3px;font:500 11px Inter,sans-serif;color:#6a6252}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.cats div{background:#fff;border-radius:8px;padding:9px 11px;box-shadow:0 1px 0 #e0d6c2}
+.cats b{display:flex;justify-content:space-between;gap:8px;font-weight:600}.cats b em{font-style:normal;color:#1F4A3A;white-space:nowrap}
+.cats small{display:block;color:#6a6252;margin-top:3px;font-size:12px;line-height:1.35}
+.cmp{padding:12px;background:#f7f2e7}
+.cmpscroll{overflow-x:auto}
+.cmp table{border-collapse:collapse;width:100%;font-size:12px}
+.cmp th,.cmp td{padding:6px 5px;text-align:center;border-bottom:1px solid #e6dcc8}
+.cmp th{font-weight:600;color:#3d372d;line-height:1.2;vertical-align:bottom}
+.cmp td:first-child,.cmp th:first-child{text-align:left;min-width:9.5em}
+.cmp th.us,.cmp td.us{background:#1F4A3A;color:#F4EBD8}
+.cmp i{font-style:normal;font-weight:700}.cmp .y{color:#1F4A3A}.cmp .us .y{color:#F4EBD8}.cmp .n{color:#a29882}.cmp .p{color:#a0592b}
+.cmpnote{margin-top:8px;font-size:11px;color:#6a6252;line-height:1.4}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:860px){.herogrid,.two{grid-template-columns:minmax(0,1fr)}.page{grid-template-columns:repeat(2,minmax(0,1fr))}.page .vid:nth-of-type(n+5){display:none}}
 @media(max-width:520px){nav .links{display:none}.tab.off{display:none}.chip.vpn{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -175,18 +207,30 @@ code{font-size:14px;background:var(--card);padding:1px 5px;border-radius:5px}
       <p class="meta" id="release-meta">Free · macOS 14 or later · Apple silicon and Intel</p><p class="meta" id="site-stats" hidden></p><div class="badges"><span>Notarized by Apple</span><span>No account</span><span>No analytics</span><span>Nothing saved to disk</span><span>Privacy Check score 100</span></div>
     </div>
     <div>
-      <div class="win" role="img" aria-label="BarkBrowse window: a private session chip, the VPN light, and one search merged from several video sites into one grid">
-        <div class="bar">
-          <div class="dots"><i></i><i></i><i></i></div>
-          <div class="tab"><img src="assets/favicon.png" alt="">Video picker</div>
-          <div class="tab off">New Tab</div>
+      <div class="shots" id="shots" aria-roledescription="carousel" aria-label="BarkBrowse screens">
+        <div class="track" id="track" tabindex="0">
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 3: Privacy Check results in Strict mode">
+            <div class="win">
+              <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="tab"><img src="assets/favicon.png" alt="">Privacy Check</div><div class="tab off">Settings</div></div>
+              <div class="tool"><span class="chip"><b></b>Strict</span><div class="url">🔒&nbsp;Privacy Check · run from Settings → Privacy</div></div>
+              <div class="pcres"><div class="pctop"><div class="ring" style="--v:100"><div>100<small>of 100</small></div></div><div><strong>Strict mode</strong><span>33 tests passed · 0 failed · 1 couldn't run</span><span class="fp">Every test that ran passed</span></div></div><div class="cats" id="cats"></div></div>
+            </div>
+          </div>
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 3: the video picker, one search merged from four sites">
+            <div class="win">
+              <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="tab"><img src="assets/favicon.png" alt="">Video picker</div><div class="tab off">New Tab</div></div>
+              <div class="tool"><span class="chip"><b></b>Session · wipes on quit</span><div class="url">🔒&nbsp;mountains</div><span class="chip vpn"><b></b>VPN</span></div>
+              <div class="page" id="grid"></div>
+            </div>
+          </div>
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 3: BarkBrowse compared with other browsers' private modes">
+            <div class="win">
+              <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="tab"><img src="assets/favicon.png" alt="">How it compares</div></div>
+              <div class="cmp"><div class="cmpscroll"><table id="cmp"></table></div><p class="cmpnote" id="cmpnote"></p></div>
+            </div>
+          </div>
         </div>
-        <div class="tool">
-          <span class="chip"><b></b>Session · wipes on quit</span>
-          <div class="url">🔒&nbsp;Search across your picker sites</div>
-          <span class="chip vpn"><b></b>VPN</span>
-        </div>
-        <div class="page" id="grid"></div>
+        <div class="ctl"><button class="nav" id="prev" aria-label="Previous screen">‹</button><div class="pips" id="pips"></div><button class="nav" id="next" aria-label="Next screen">›</button></div>
       </div>
       
     </div>
@@ -361,11 +405,55 @@ document.getElementById('keys').innerHTML=keys.map(([t,k])=>`<div class="key"><s
 const vpn=[['Require VPN','A kill switch: pages will not load unless the VPN is connected.'],['Browser-only proxy','Only BarkBrowse traffic goes through the VPN. The rest of your Mac is untouched.'],['WireGuard helper','A fast NordLynx tunnel run by a small built-in helper.']];
 document.getElementById('vpn').innerHTML=vpn.map(([t,d])=>`<div class="mode"><strong>${t}</strong><p>${d}</p></div>`).join('');
 
-const sh=[['#2a5e4a','#86b39b'],['#a0592b','#e9c07a'],['#3a2210','#c98a4b'],['#1f4a3a','#d98a45'],['#5a3519','#ebd2ae'],['#0e241c','#4f8a72']];
+const sky=(a,b)=>`<defs><linearGradient id="g${a.slice(1)}${b.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="160" height="100" fill="url(#g${a.slice(1)}${b.slice(1)})"/>`;
+const scenes=[
+ sky('#f2b77a','#f6e1c0')+'<circle cx="118" cy="40" r="12" fill="#fff3d6"/><path d="M0 78 40 34l22 24 26-30 40 50H0z" fill="#4d6b5c"/><path d="M48 70 70 46l14 14 18-18 30 36H40z" fill="#2a4a3c"/><path d="M0 100V82q40-8 80 0t80-4v22z" fill="#1F4A3A"/><path d="M70 100q8-12 4-22" stroke="#d9c39a" stroke-width="3" fill="none"/>',
+ sky('#1c2a3a','#3d4f63')+'<path d="M0 100V46h18V30h20v22h14V20h22v34h16V38h24v26h18V44h28v56z" fill="#0f1823"/><g fill="#f2c46b">'+[[24,36],[30,44],[60,28],[66,40],[96,46],[120,52],[140,54],[146,62],[62,52]].map(([x,y])=>`<rect x="${x}" y="${y}" width="4" height="5"/>`).join('')+'</g><g stroke="#9fb3c7" stroke-width="1" opacity=".6">'+Array.from({length:14},(_,i)=>`<path d="M${i*12+4} ${i%3*10}l-4 14"/>`).join('')+'</g><path d="M0 92h160v8H0z" fill="#2b3a4a"/><path d="M20 94h30M80 96h40" stroke="#f2c46b" stroke-width="2" opacity=".5"/>',
+ sky('#9cc7d6','#e8f1ee')+'<path d="M0 60 30 40l20 14 30-22 34 26 22-12 24 14v10H0z" fill="#6f8f9c"/><rect y="62" width="160" height="38" fill="#4f8a9c"/><path d="M0 62 30 72l20-6 30 10 34-8 22 6 24-4" fill="#6f8f9c" opacity=".45"/><path d="M14 80h40M70 88h50M100 76h30" stroke="#d7eef2" stroke-width="2" opacity=".7"/>',
+ sky('#f0c98a','#f7e7c8')+'<path d="M0 64q50-12 80-4t80-6v46H0z" fill="#c98a4b"/><path d="M60 100 78 62h4l18 38z" fill="#4a3a2c"/><path d="M80 66v6M80 78v8M80 92v8" stroke="#f4ebd8" stroke-width="2"/><circle cx="34" cy="30" r="10" fill="#fff1cf"/><path d="M120 64v-14M114 52h12" stroke="#5a3519" stroke-width="3"/>',
+ sky('#cfe0d0','#eef2e4')+'<g fill="#2a5e4a">'+[[10,70],[30,60],[132,62],[150,72],[118,74]].map(([x,y])=>`<path d="M${x} ${y-34}l12 34h-24z"/>`).join('')+'</g><path d="M58 64 80 46l22 18v26H58z" fill="#8a5a33"/><path d="M54 66 80 42l26 24" stroke="#5a3519" stroke-width="5" fill="none"/><rect x="74" y="72" width="12" height="18" fill="#3a2210"/><rect x="62" y="68" width="9" height="8" fill="#f2c46b"/><rect y="88" width="160" height="12" fill="#5d7f5a"/>',
+ sky('#f6a96b','#fbe0b5')+'<circle cx="80" cy="66" r="16" fill="#ffe7b0"/><rect y="66" width="160" height="34" fill="#3f6e7f"/><path d="M60 72h40M66 80h28M72 88h16" stroke="#ffd79a" stroke-width="2" opacity=".8"/><path d="M14 66V46h6v20M10 50h14" stroke="#2b241a" stroke-width="3"/><path d="M120 70l10-18 2 18zM110 70h30l-4 6h-22z" fill="#2b241a"/>'
+];
 const vids=[['Mountain trail at dusk','Site A · 12:04'],['City walk, rainy night','Site B · 8:31'],['Lake timelapse','Site C · 3:47'],['Road trip highlights','Site D · 21:10'],['Forest cabin tour','Site A · 6:55'],['Harbor sunrise','Site C · 4:20']];
 document.getElementById('grid').innerHTML='<div class="sh"><strong>One search, 4 sites</strong><span>merged · newest first</span></div>'+
- vids.map(([t,s],i)=>`<div class="vid"><div class="th" style="background:linear-gradient(160deg,${sh[i][1]},${sh[i][0]})"><em>${s.split('· ')[1]}</em></div><p>${t}<small>${s.split(' ·')[0]}</small></p></div>`).join('')+
+ vids.map(([t,s],i)=>`<div class="vid"><div class="th"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${scenes[i]}</svg><em>${s.split('· ')[1]}</em></div><p>${t}<small>${s.split(' ·')[0]}</small></p></div>`).join('')+
  '<div class="blocked"><span><strong>148</strong> ads and trackers blocked</span><span>Nothing saved to disk</span></div>';
+
+const cats=[['Cookie spoofing','9/9','Look-alike __Host- and __Secure- cookies, third-party cookies'],['History leaks','3/3','Visited-link sniffing, referrer, opener'],['Trackers and leaks','9/9','Tracker blocking, GPC, WebRTC IP, battery, timers'],['Fingerprinting','8/8','Canvas, audio, fonts, graphics card, WebGPU'],['Network and VPN','3/3','IPv6, WebRTC IP match, DNS leak. The TLS test couldn\'t run'],['Forms and payments','1/1','Form submissions encrypted']];
+document.getElementById('cats').innerHTML=cats.map(([t,n,d])=>`<div><b>${t}<em>✓ ${n}</em></b><small>${d}</small></div>`).join('');
+
+const Y='<i class="y" title="Yes">✓</i>',N='<i class="n" title="No">–</i>',P='<i class="p" title="Partly">◐</i>';
+const cols=['BarkBrowse','Safari Private','Chrome Incognito','Firefox Private','Brave Private','Tor Browser'];
+const rows=[
+ ['Nothing kept after you close it',Y,Y,Y,Y,Y,Y],
+ ['Ads blocked, built in',Y,N,N,N,Y,N],
+ ['Trackers blocked, built in',Y,Y,P,Y,Y,P],
+ ['Fingerprint protection',Y,Y,N,P,Y,Y],
+ ['Lock with Touch ID',Y,Y,N,N,N,N],
+ ['Decoy page while locked',Y,N,N,N,N,N],
+ ['Panic key wipes everything',Y,N,N,N,N,P],
+ ['VPN or proxy in the browser',Y,P,N,P,P,Y],
+ ['One search across many video sites',Y,N,N,N,N,N]
+];
+document.getElementById('cmp').innerHTML='<thead><tr><th scope="col"><span class="sr">Feature</span></th>'+cols.map((c,i)=>`<th scope="col"${i?'':' class="us"'}>${c}</th>`).join('')+'</tr></thead><tbody>'+
+ rows.map(([t,...v])=>`<tr><td>${t}</td>${v.map((x,i)=>`<td${i?'':' class="us"'}>${x}</td>`).join('')}</tr>`).join('')+'</tbody>';
+document.getElementById('cmpnote').innerHTML='✓ yes · ◐ partly · – no. Default settings, from each maker\'s documentation, as of December 2026. Partly: Chrome Incognito blocks third-party cookies only; Tor isolates trackers per site rather than blocking them, and its New Identity button (not a key) closes everything; Firefox blocks known fingerprinters only; Safari\'s iCloud Private Relay needs iCloud+; Mozilla VPN and Brave VPN are paid and cover the whole Mac. BarkBrowse\'s VPN uses your own NordVPN account.';
+
+{const track=document.getElementById('track'),slides=[...track.children],pips=document.getElementById('pips'),shots=document.getElementById('shots');
+ const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ pips.innerHTML=slides.map((s,i)=>`<button aria-label="Show screen ${i+1}: ${s.getAttribute('aria-label').replace(/^\d of \d: /,'')}"></button>`).join('');
+ const dots=[...pips.children];let cur=0,timer=null,held=false;
+ const go=i=>{cur=(i+slides.length)%slides.length;track.scrollTo({left:cur*track.clientWidth,behavior:still()?'auto':'smooth'})};
+ const mark=()=>{cur=Math.round(track.scrollLeft/track.clientWidth);dots.forEach((d,j)=>d.setAttribute('aria-current',j===cur))};
+ let st;track.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(mark,60)});mark();
+ dots.forEach((d,i)=>d.addEventListener('click',()=>go(i)));
+ document.getElementById('prev').addEventListener('click',()=>go(cur-1));document.getElementById('next').addEventListener('click',()=>go(cur+1));
+ track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+ const stop=()=>{clearInterval(timer);timer=null},start=()=>{stop();if(!held&&!still()&&!document.hidden)timer=setInterval(()=>go(cur+1),6000)};
+ shots.addEventListener('mouseenter',()=>{held=true;stop()});shots.addEventListener('mouseleave',()=>{held=shots.contains(document.activeElement);start()});
+ shots.addEventListener('focusin',()=>{held=true;stop()});shots.addEventListener('focusout',e=>{if(!shots.contains(e.relatedTarget)){held=shots.matches(':hover');start()}});
+ document.addEventListener('visibilitychange',()=>document.hidden?stop():start());start();}
+
 
 
 document.querySelectorAll('[data-dl]').forEach(a=>{a.dataset.label=a.lastChild.textContent});
