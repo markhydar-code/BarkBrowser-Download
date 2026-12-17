@@ -262,7 +262,7 @@
       }
     },
     {
-      "about" : "Open video platform with lightly moderated uploads.",
+      "about" : "Open video platform with lightly moderated uploads. May include not-safe-for-work content.",
       "site" : {
         "durationSelector" : ".text-caption",
         "filterStyle" : "none",
