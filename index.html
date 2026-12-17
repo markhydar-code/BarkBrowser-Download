@@ -58,7 +58,7 @@ nav .logo{display:flex;align-items:center;gap:10px;font:800 20px Archivo,sans-se
 nav .logo img{width:36px;height:36px;border-radius:9px}
 nav .links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
 nav .links a{text-decoration:none;opacity:.85;font-weight:500}
-nav .links a:hover{opacity:1}
+nav .links a:hover,nav .links .btn{opacity:1}
 .herogrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center;max-width:1240px;margin:clamp(24px,4vw,56px) auto 0}
 .hero .lead{font-size:19px;color:#e6dcc6;margin:20px 0 28px;max-width:34em}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
@@ -92,7 +92,7 @@ nav .links a:hover{opacity:1}
 /* sections */
 .kicker{color:var(--tan);font-weight:600;margin-bottom:10px}
 .intro{max-width:40em;color:var(--soft);font-size:17px;margin-top:14px}
-.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:40px}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
 .feat{background:var(--card);border-radius:16px;padding:24px;border:1px solid var(--line)}
 .feat svg{width:40px;height:40px;margin-bottom:14px}
 .feat p{color:var(--soft);margin-top:8px}
@@ -184,13 +184,16 @@ code{font-size:14px;background:var(--card);padding:1px 5px;border-radius:5px}
 .cmp table{border-collapse:collapse;width:100%;font-size:12px}
 .cmp th,.cmp td{padding:6px 5px;text-align:center;border-bottom:1px solid #e6dcc8}
 .cmp th{font-weight:600;color:#3d372d;line-height:1.2;vertical-align:bottom}
-.cmp td:first-child,.cmp th:first-child{text-align:left;min-width:9.5em}
+.cmp td:first-child,.cmp th:first-child{text-align:left;min-width:9.5em;position:sticky;left:0;background:#f7f2e7;z-index:1}
+.cmphint{display:none;font-size:13px;color:#6a6252;margin:0 0 6px}@media(max-width:600px){.cmphint{display:block}}
 .cmp th.us,.cmp td.us{background:#1F4A3A;color:#F4EBD8}
 .cmp i{font-style:normal;font-weight:700}.cmp .y{color:#1F4A3A}.cmp .us .y{color:#F4EBD8}.cmp .n{color:#a29882}.cmp .p{color:#a0592b}
 .cmpnote{margin-top:8px;font-size:11px;color:#6a6252;line-height:1.4}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:860px){.herogrid,.two{grid-template-columns:minmax(0,1fr)}.page{grid-template-columns:repeat(2,minmax(0,1fr))}.page .vid:nth-of-type(n+5){display:none}}
-@media(max-width:520px){nav .links{display:none}.tab.off{display:none}.chip.vpn{display:none}}
+@media(max-width:860px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.feats{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){nav .links a:not([data-dl]){display:none}.tab.off{display:none}.chip.vpn{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -204,9 +207,9 @@ code{font-size:14px;background:var(--card);padding:1px 5px;border-radius:5px}
   <div class="herogrid" id="top">
     <div>
       <h1>Private and secure by design. Nothing left behind.</h1>
-      <p class="lead">BarkBrowse is a private browser for Mac. Everything you do is erased the moment you quit. Trackers and fingerprinting are blocked from the first page, and it scores 100 on Privacy Check. Then it pulls your video sites into one page: one search, every site, one grid.</p>
+      <p class="lead">BarkBrowse is a Mac browser that erases everything the moment you quit and blocks trackers and fingerprinting from the first page. It also pulls all your video sites into one page.</p>
       <div class="cta"><a class="btn primary" data-dl href="https://github.com/markhydar-code/BarkBrowse-Download/releases/latest/download/BarkBrowse.dmg"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.2 5.8c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg>Download for Mac</a><a class="btn ghost" href="#features">How it protects you</a></div>
-      <p class="meta" id="release-meta">Free · macOS 14 or later · Apple silicon and Intel</p><p class="meta" id="site-stats" hidden></p><div class="badges"><span>Notarized by Apple</span><span>No account</span><span>No analytics</span><span>Nothing saved to disk</span><span>Privacy Check score 100</span></div>
+      <p class="meta" id="release-meta">Free · macOS 14 or later · Apple silicon and Intel</p><p class="meta" id="site-stats" hidden></p><p class="meta" id="soonnote" hidden>Coming soon. On GitHub, choose Watch → Custom → Releases to hear the moment it’s out.</p><div class="badges"><span>No account</span><span>No analytics</span><span>Nothing saved to disk</span></div>
     </div>
     <div>
       <div class="shots" id="shots" aria-roledescription="carousel" aria-label="BarkBrowse screens">
@@ -214,7 +217,7 @@ code{font-size:14px;background:var(--card);padding:1px 5px;border-radius:5px}
           <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 4: BarkBrowse compared with other browsers' private modes">
             <div class="win">
               <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="tab"><img src="assets/favicon.png" alt="">How it compares</div></div>
-              <div class="cmp"><div class="cmpscroll"><table id="cmp"></table></div><p class="cmpnote" id="cmpnote"></p></div>
+              <div class="cmp"><p class="cmphint">Swipe the table to see Firefox, Brave and Tor →</p><div class="cmpscroll"><table id="cmp"></table></div><p class="cmpnote" id="cmpnote"></p></div>
             </div>
           </div>
           <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4: Privacy Check in BarkBrowse, Strict mode, score 100">
@@ -261,8 +264,6 @@ code{font-size:14px;background:var(--card);padding:1px 5px;border-radius:5px}
     <div>
       <h3>What it tests</h3>
       <ul class="tests" id="tests"></ul>
-      <h3 style="margin-top:28px">What BarkBrowse does about it</h3>
-      <ul class="tests" id="prot"></ul>
     </div>
   </div>
 </section>
@@ -282,7 +283,7 @@ code{font-size:14px;background:var(--card);padding:1px 5px;border-radius:5px}
       <p class="kicker">Someone walks in</p>
       <h2>Hide it in a keystroke</h2>
       <p class="intro">Panic closes every tab and wipes the session. App Lock covers the window with a harmless news page until you unlock with Touch ID.</p>
-      <div class="keys" id="keys"></div>
+      
     </div>
     <div>
       <p class="kicker">Network privacy</p>
@@ -322,14 +323,6 @@ code{font-size:14px;background:var(--card);padding:1px 5px;border-radius:5px}
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap">
-    <div class="privacy">
-      <h2>Your browsing stays on your Mac, and then it's gone</h2>
-      <p>BarkBrowse has no account, no analytics and no servers. Pages load straight from the sites you visit, or through your own VPN if you turn it on. Its own network requests are the filter list downloads, plus the Privacy Check page when you choose to run it.</p>
-    </div>
-  </div>
-</section>
 
 <section class="band" id="faq">
   <div class="wrap" style="max-width:820px">
@@ -378,7 +371,7 @@ const ic={
 const feats=[
  ['wipe','Wipes everything on quit','Cookies, history, cache, site storage and downloads are kept in memory and erased when you quit, or when you close the last window.'],
  ['block','Ad and tracker blocking','EasyList and EasyPrivacy rules run inside WebKit, so trackers never load. Pages that check for ad blockers keep working.'],
- ['shield','Fingerprint protection','Canvas, audio, fonts, voices and WebGPU give sites nothing stable to recognise you by. WebRTC is off, so your real IP address can\'t leak.'],
+ ['shield','Fingerprint protection','Canvas, audio, fonts, voices and WebGPU give sites nothing stable to recognise you by. WebRTC is off, so your real IP address can\'t leak, Global Privacy Control is sent and look-alike cookies are refused.'],
  ['lock','App Lock with a decoy','Lock with Touch ID. While locked, the window shows an ordinary news page instead of what you were viewing.'],
  ['panic','Panic key','Press Esc three times to close every tab and wipe the session at once.'],
  ['vpn','A VPN for the browser only','Use your NordVPN account for BarkBrowse alone, with a kill switch so nothing loads outside the tunnel.']
@@ -400,8 +393,6 @@ document.getElementById('pick').innerHTML=pick.map(([i,t,d])=>`<div class="feat"
 const wipe=[['Cookies','Every login and tracker cookie'],['History','Pages and searches you visited'],['Cache','Images, scripts and site data'],['Downloads','Files saved during the session'],['Block lists','The downloaded rule cache']];
 document.getElementById('wipe').innerHTML=wipe.map(([t,d])=>`<div><strong>${t}</strong><span>${d}</span><span class="gone">Erased</span></div>`).join('');
 
-const keys=[['Panic: close and wipe','<kbd>Esc</kbd> <kbd>Esc</kbd> <kbd>Esc</kbd>'],['Panic, other shortcuts','<kbd>⌃⌘Esc</kbd> or <kbd>⇧⌘L</kbd>'],['Unlock App Lock','<kbd>⌃⌘U</kbd>'],['New video picker tab','<kbd>⌥⌘T</kbd>']];
-document.getElementById('keys').innerHTML=keys.map(([t,k])=>`<div class="key"><span>${t}</span><span>${k}</span></div>`).join('');
 
 const vpn=[['Require VPN','A kill switch: pages will not load unless the VPN is connected.'],['Browser-only proxy','Only BarkBrowse traffic goes through the VPN. The rest of your Mac is untouched.'],['WireGuard helper','A fast NordLynx tunnel run by a small built-in helper.']];
 document.getElementById('vpn').innerHTML=vpn.map(([t,d])=>`<div class="mode"><strong>${t}</strong><p>${d}</p></div>`).join('');
@@ -424,15 +415,15 @@ document.getElementById('grid').innerHTML='<div class="sh"><strong>One search, 4
 const Y='<i class="y" title="Yes">✓</i>',N='<i class="n" title="No">–</i>',P='<i class="p" title="Partly">◐</i>';
 const cols=['BarkBrowse','Safari Private','Chrome Incognito','Firefox Private','Brave Private','Tor Browser'];
 const rows=[
- ['Nothing kept after you close it',Y,Y,Y,Y,Y,Y],
- ['Ads blocked, built in',Y,N,N,N,Y,N],
- ['Trackers blocked, built in',Y,Y,P,Y,Y,P],
- ['Fingerprint protection',Y,Y,N,P,Y,Y],
- ['Lock with Touch ID',Y,Y,N,N,N,N],
  ['Decoy page while locked',Y,N,N,N,N,N],
+ ['One search across many video sites',Y,N,N,N,N,N],
  ['Panic key wipes everything',Y,N,N,N,N,P],
+ ['Lock with Touch ID',Y,Y,N,N,N,N],
+ ['Ads blocked, built in',Y,N,N,N,Y,N],
  ['VPN or proxy in the browser',Y,P,N,P,P,Y],
- ['One search across many video sites',Y,N,N,N,N,N]
+ ['Fingerprint protection',Y,Y,N,P,Y,Y],
+ ['Trackers blocked, built in',Y,Y,P,Y,Y,P],
+ ['Nothing kept after you close it',Y,Y,Y,Y,Y,Y]
 ];
 document.getElementById('cmp').innerHTML='<thead><tr><th scope="col"><span class="sr">Feature</span></th>'+cols.map((c,i)=>`<th scope="col"${i?'':' class="us"'}>${c}</th>`).join('')+'</tr></thead><tbody>'+
  rows.map(([t,...v])=>`<tr><td>${t}</td>${v.map((x,i)=>`<td${i?'':' class="us"'}>${x}</td>`).join('')}</tr>`).join('')+'</tbody>';
@@ -456,15 +447,13 @@ document.getElementById('cmpnote').innerHTML='✓ yes · ◐ partly · – no. D
 
 
 document.querySelectorAll('[data-dl]').forEach(a=>{a.dataset.label=a.lastChild.textContent});
-const soon=()=>document.querySelectorAll('[data-dl]').forEach(a=>{a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.style.opacity='.75';a.style.cursor='default';a.lastChild.textContent=a.closest('nav')?'Coming soon':'Download for Mac · coming soon'});
+const soon=()=>{document.querySelectorAll('[data-dl]').forEach(a=>{a.href='https://github.com/markhydar-code/BarkBrowse-Download';a.querySelector('svg')?.remove();a.lastChild.textContent=a.closest('nav')?'Get notified':'Get notified on GitHub'});const n=document.getElementById('soonnote');if(n)n.hidden=false};
 fetch('https://api.github.com/repos/markhydar-code/BarkBrowse-Download/releases/latest').then(r=>{if(r.status===404)soon()}).catch(()=>{});
 const scores=[['Strict',100,'Every protection on. A few sites may need a switch turned off.',1],['Balanced',97,'Strong protection that keeps nearly every site working.',0],['Compatible',88,'Fewer protections, for sites that break.',0]];
 document.getElementById('scores').innerHTML=scores.map(([n,v,d,t])=>`<div class="score${t?' top':''}"><b>${n}</b><i><u style="width:${v??0}%"></u></i><em>${v??'–'}</em><span>${d}</span></div>`).join('');
 const tests=[['Wipe on exit','cookies, storage, cache, ETag and favicon supercookies'],['Cookies','spoofed cookie prefixes and third-party cookies'],['Leaks','WebRTC, IPv6 and DNS leaks, history sniffing'],['Tracking','tracker requests and TLS fingerprint'],['Fingerprinting','canvas, audio, fonts, WebGPU and voices'],['Forms and payments','autofill and saved card data']];
 document.getElementById('tests').innerHTML=tests.map(([a,b])=>`<li><b>${a}:</b> ${b}</li>`).join('');
-const prot=[['WebRTC off by default','so your real IP address can\'t leak around the VPN'],['Global Privacy Control sent','telling sites not to sell or share your data'],['Fingerprints masked','canvas, audio, fonts, WebGPU and voices give nothing stable to track'],['Look-alike cookies refused','cookies faking secure prefixes are rejected'],['One switch per protection','in Settings → Privacy, with Strict, Balanced and Compatible presets']];
-document.getElementById('prot').innerHTML=prot.map(([a,b])=>`<li><b>${a}</b>, ${b}</li>`).join('');
-const faqs=[["Is BarkBrowse free?", "Yes."], ["Which Macs does it run on?", "Any Mac with macOS 14 (Sonoma) or later, Apple silicon or Intel."], ["Does it really keep nothing?", "Cookies, history, cache and site storage live only in memory and are dropped when you quit. Downloads go to a temporary folder that is deleted on quit unless you choose <b>Save permanently</b>. Only your Settings, favorites and saved searches are kept."], ["How private is it, really?", "Test it. Open Settings \u2192 Privacy and run <a href=\"https://markhydar-code.github.io/PrivacyCheck/\">Privacy Check</a>. BarkBrowse scores 100 on Strict. Run the same test in your current browser to compare."], ["Will sites detect the ad blocker?", "Usually not. BarkBrowse gives pages harmless stand-ins for common ad scripts, so most pages that check for blockers keep working. No ads load and nothing is sent to ad servers."], ["Do I need a VPN?", "No. The VPN is optional. If you have NordVPN, Settings \u2192 VPN &amp; Network walks you through using it for the browser only, or as a kill switch."], ["How do I uninstall it?", "Quit BarkBrowse, then drag it from Applications to the Trash. To also remove its settings, run <code>defaults delete app.barkbrowse.BarkBrowse</code> in Terminal."]],helps=[["macOS says the app can't be opened", "Open it from the Applications folder, not from the disk image. If macOS still blocks it, go to System Settings \u2192 Privacy &amp; Security and click <b>Open Anyway</b>."], ["A page looks broken", "Click the shield in the address bar to turn blocking off for that site, then reload."], ["Pages won't load with the VPN on", "If Require VPN is on, pages wait for the VPN. Check the VPN light in the toolbar, or pick another server in Settings \u2192 VPN &amp; Network."]];
+const faqs=[["What are the keyboard shortcuts?", "<b>Panic</b> (close and wipe): press Esc three times, or ⌃⌘Esc or ⇧⌘L. <b>Unlock App Lock</b>: ⌃⌘U. <b>New video picker tab</b>: ⌥⌘T."], ["Is BarkBrowse free?", "Yes."], ["Which Macs does it run on?", "Any Mac with macOS 14 (Sonoma) or later, Apple silicon or Intel."], ["Does it really keep nothing?", "Cookies, history, cache and site storage live only in memory and are dropped when you quit. Downloads go to a temporary folder that is deleted on quit unless you choose <b>Save permanently</b>. Only your Settings, favorites and saved searches are kept."], ["How private is it, really?", "Test it. Open Settings \u2192 Privacy and run <a href=\"https://markhydar-code.github.io/PrivacyCheck/\">Privacy Check</a>. BarkBrowse scores 100 on Strict. Run the same test in your current browser to compare."], ["Will sites detect the ad blocker?", "Usually not. BarkBrowse gives pages harmless stand-ins for common ad scripts, so most pages that check for blockers keep working. No ads load and nothing is sent to ad servers."], ["Do I need a VPN?", "No. The VPN is optional. If you have NordVPN, Settings \u2192 VPN &amp; Network walks you through using it for the browser only, or as a kill switch."], ["How do I uninstall it?", "Quit BarkBrowse, then drag it from Applications to the Trash. To also remove its settings, run <code>defaults delete app.barkbrowse.BarkBrowse</code> in Terminal."]],helps=[["macOS says the app can't be opened", "Open it from the Applications folder, not from the disk image. If macOS still blocks it, go to System Settings \u2192 Privacy &amp; Security and click <b>Open Anyway</b>."], ["A page looks broken", "Click the shield in the address bar to turn blocking off for that site, then reload."], ["Pages won't load with the VPN on", "If Require VPN is on, pages wait for the VPN. Check the VPN light in the toolbar, or pick another server in Settings \u2192 VPN &amp; Network."]];
 const dl=([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`;
 document.getElementById('faqs').innerHTML=faqs.map(dl).join('');
 document.getElementById('helps').innerHTML=helps.map(dl).join('');
