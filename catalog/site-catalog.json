@@ -262,7 +262,7 @@
       }
     },
     {
-      "about" : "Lightly moderated uploads; expect anything short of porn.",
+      "about" : "Open video platform with lightly moderated uploads.",
       "site" : {
         "durationSelector" : ".text-caption",
         "filterStyle" : "none",
