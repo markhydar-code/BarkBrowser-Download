@@ -35,7 +35,7 @@ footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);color:var(--s
 <header><a href="./"><img src="assets/icon.png" alt="">BarkBrowser</a></header>
 <main>
   <h1>Privacy policy</h1>
-  <p class="date">Last updated 22 December 2026 (0.1.24)</p>
+  <p class="date">Last updated 22 December 2026 (0.1.25)</p>
 
   <div class="sum">
     <strong>In short:</strong>
@@ -66,9 +66,10 @@ footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);color:var(--s
     <li><b>Encrypted settings:</b> your video pickers and sites, saved searches, favorites, home page, block rules and VPN server. The key is kept in your login Keychain on this Mac only, and is never synced.</li>
     <li><b>Plain settings:</b> choices that don't reveal sites or searches, such as the search engine, blocking switches and player options.</li>
     <li><b>VPN secrets</b> (your Nord service login or key) go in your login Keychain only.</li>
+    <li><b>Saved passwords</b> (from 0.1.25), only if you turn on the password manager, which is off by default. The sites, user names and passwords you save are kept in one encrypted file on your Mac. It opens only on that Mac, with your master password or Touch ID, and is never synced or sent anywhere. Quitting locks it and doesn't delete it. If you forget the master password, nobody can recover it; you can start over, which deletes every saved password. Settings → Passwords → <b>Delete All Saved Passwords</b> deletes the file.</li>
   </ul>
   <p>BarkBrowser can reach your Downloads folder, but only to move its own installer, BarkBrowser.dmg, to the Trash after you install, and only if you say yes. It reads nothing else there.</p>
-  <p>Never kept: web addresses you visited, searches you type, page titles, cookies or passwords. Settings → Security → <b>Erase All BarkBrowser Data</b> deletes everything above, including the encryption key.</p>
+  <p>Never kept: web addresses you visited, searches you type, page titles or cookies. Passwords are kept only if you turn on the password manager and save them. Settings → Security → <b>Erase All BarkBrowser Data</b> deletes everything above, including the encryption key.</p>
 
   <h2>What is erased when you quit</h2>
   <p>Cookies, cache, local storage and other site data, open tabs and back/forward lists, picker results, thumbnails, the Watched list and downloads you didn't save permanently. Temporary files are kept out of Spotlight and Time Machine, and any left after a crash are deleted on the next launch.</p>
