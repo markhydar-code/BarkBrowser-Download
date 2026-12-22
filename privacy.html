@@ -35,7 +35,7 @@ footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);color:var(--s
 <header><a href="./"><img src="assets/icon.png" alt="">BarkBrowser</a></header>
 <main>
   <h1>Privacy policy</h1>
-  <p class="date">Last updated 17 December 2026 (0.1.14)</p>
+  <p class="date">Last updated 22 December 2026 (0.1.23)</p>
 
   <div class="sum">
     <strong>In short:</strong>
@@ -53,6 +53,7 @@ footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);color:var(--s
     <li><b>Filter list hosts</b> (EasyList, EasyPrivacy and any optional lists you choose), to download ad and tracker block lists when it starts.</li>
     <li><b>The sites in your video picker</b>, to fetch search results, thumbnails and site icons. These requests use the same private, cookie-free session and the same VPN as your tabs.</li>
     <li><b>Your search engine</b>, for searches you make, and (from 0.1.14, only if you turn on search suggestions, which is off by default) for suggestions as you type in the New Tab search box. While suggestions are on, what you type there is sent to that engine before you press Return.</li>
+    <li><b>A TV on your home network</b> (from 0.1.23), only when you choose Cast to TV. BarkBrowser looks for TVs on your network, then passes the video to the one you pick. The TV isn't given the site's address or your cookies, but that last step isn't encrypted, the TV may keep its own record that something played, and with Chromecast, Google can tell that a cast took place.</li>
     <li><b>The Privacy Check page</b>, only when you choose to run it.</li>
     <li><b>NordVPN</b>, only if you set up the VPN: its servers, and optionally its address check and server list.</li>
     <li><b>Other WireGuard VPNs</b> (from 0.1.8), only if you import a WireGuard file: that provider's server, plus <b>ipinfo.io</b> to confirm your traffic is leaving through the VPN. ipinfo.io sees the VPN's address, not your own.</li>
