@@ -35,7 +35,7 @@ footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);color:var(--s
 <header><a href="./"><img src="assets/icon.png" alt="">BarkBrowser</a></header>
 <main>
   <h1>Privacy policy</h1>
-  <p class="date">Last updated 22 December 2026 (0.1.23)</p>
+  <p class="date">Last updated 22 December 2026 (0.1.24)</p>
 
   <div class="sum">
     <strong>In short:</strong>
@@ -51,7 +51,8 @@ footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);color:var(--s
   <ul>
     <li><b>This website</b> (markhydar-code.github.io and GitHub, from 0.1.4 on), to check for a new version. It fetches a small update feed now and then, or when you choose Help → Check for Updates. Nothing about you or your browsing is sent with it, and updates are only installed if they carry our signature and Apple's notarization.</li>
     <li><b>Filter list hosts</b> (EasyList, EasyPrivacy and any optional lists you choose), to download ad and tracker block lists when it starts.</li>
-    <li><b>The sites in your video picker</b>, to fetch search results, thumbnails and site icons. These requests use the same private, cookie-free session and the same VPN as your tabs.</li>
+    <li><b>The sites in your video picker</b>, to fetch search results, thumbnails and site icons. These requests use the same private, cookie-free session and the same VPN as your tabs. From 0.1.24 they include YouTube, which you can remove.</li>
+    <li><b>YouTube without the VPN</b> (from 0.1.24), only if you turn this on in Settings → VPN &amp; Network. It is off by default. While it is on, YouTube and YouTube TV see your real IP address and your network can see that you use them; every other site stays on the VPN.</li>
     <li><b>Your search engine</b>, for searches you make, and (from 0.1.14, only if you turn on search suggestions, which is off by default) for suggestions as you type in the New Tab search box. While suggestions are on, what you type there is sent to that engine before you press Return.</li>
     <li><b>A TV on your home network</b> (from 0.1.23), only when you choose Cast to TV. BarkBrowser looks for TVs on your network, then passes the video to the one you pick. The TV isn't given the site's address or your cookies, but that last step isn't encrypted, the TV may keep its own record that something played, and with Chromecast, Google can tell that a cast took place.</li>
     <li><b>The Privacy Check page</b>, only when you choose to run it.</li>
