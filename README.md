@@ -1,11 +1,5 @@
-# BarkBrowser for Mac — Downloads
+# BarkBrowser-Download (moved)
 
-**[⬇︎ Download the latest BarkBrowser](https://github.com/markhydar-code/BarkBrowser-Download/releases/latest/download/BarkBrowser.dmg)** · [Website](https://markhydar-code.github.io/BarkBrowser-Download/) · [All releases](https://github.com/markhydar-code/BarkBrowser-Download/releases)
+BarkBrowser now lives at **[BarkBrowser-Launch](https://github.com/markhydar-code/BarkBrowser-Launch)**: the launch page at https://markhydar-code.github.io/BarkBrowser-Launch/, releases from 0.1.29 on, the update feed and the site lists.
 
-BarkBrowser is a private web browser for Mac that forgets everything when you quit: cookies, history, cache and downloads are kept in memory and erased on exit. Ad and tracker blocking is built in, with App Lock, a panic key and an optional browser-only VPN.
-
-- Requires macOS 14 or later (Apple silicon or Intel)
-- Releases will be signed with Developer ID and notarized by Apple (first release coming soon)
-- No account, no analytics
-
-This repository hosts the website and installer releases.
+This repository keeps releases up to 0.1.28, plus `appcast.xml` and `catalog/`, so that older copies of BarkBrowser (and the iPhone test app) can still find their updates and site lists. Its web pages forward to the new address.
