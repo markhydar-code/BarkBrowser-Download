@@ -378,6 +378,7 @@ const ic={
  tabs:'<path d="M4 12h12l3 4h17v18H4z" fill="var(--green)"/><path d="M20 8h10l3 4H20z" fill="var(--tan)"/>',
  tv:'<rect x="3" y="6" width="34" height="22" rx="3" fill="var(--green)"/><path d="M16 12v10l9-5z" fill="var(--tan)"/><path d="M13 34h14" stroke="var(--green)" stroke-width="4" stroke-linecap="round"/>',
  key:'<circle cx="13" cy="20" r="9" fill="var(--green)"/><circle cx="13" cy="20" r="3" fill="var(--tan)"/><path d="M21 20h15M30 20v6M35 20v5" stroke="var(--tan)" stroke-width="4" stroke-linecap="round"/>',
+ pin:'<path d="M20 36s-11-11-11-19a11 11 0 0 1 22 0c0 8-11 19-11 19z" fill="var(--green)"/><circle cx="20" cy="17" r="4" fill="var(--tan)"/>',
  cc:'<rect x="3" y="8" width="34" height="24" rx="5" fill="var(--green)"/><path d="M8 22h11M8 27h7M22 27h10" stroke="var(--tan)" stroke-width="3" stroke-linecap="round"/>'
 };
 const feats=[
@@ -389,6 +390,7 @@ const feats=[
  ['eye','Settings stay private','Turn on Lock Settings and Settings asks for Touch ID, with sensitive site names and saved searches hidden until you choose Show.'],
  ['key','Optional password manager','Off until you turn it on. Saved sign-ins live in one encrypted file on your Mac, unlocked with a master password, are never synced or sent anywhere, and fill only on the exact site they were saved for.'],
  ['panic','Panic key','Press Esc three times to close every tab and wipe the session at once.'],
+ ['pin','You choose your location','Sites that ask where you are are refused by default. Or give them your VPN server\'s city or a place you pick, with a matching time zone, or your real location for sites you choose. Everything is decided per site in Settings → Location.'],
  ['vpn','A VPN for the browser only','Optional. Use your NordVPN account, or import a WireGuard file from Mullvad, Proton VPN and others, for BarkBrowser alone, with a kill switch. A toolbar pill always shows whether the VPN is on or off.'],
  ['mac','Feels like a Mac app','Find in page, page zoom, Print, a familiar tab strip and favorites bar, and Settings laid out like System Settings.']
 ];
